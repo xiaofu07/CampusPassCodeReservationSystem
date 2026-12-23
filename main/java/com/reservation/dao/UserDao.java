@@ -8,7 +8,7 @@ import com.reservation.model.User;
 public class UserDao extends BaseDao {
 
     public boolean registerUser(User user) {
-        String sql = "INSERT INTO user (username, password, name, id_card, phone, role) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO `user` (username, password, name, id_card, phone, role) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, user.getUsername());
@@ -25,7 +25,7 @@ public class UserDao extends BaseDao {
     }
 
     public User loginUser(String username, String password) {
-        String sql = "SELECT * FROM user WHERE username = ? AND password = ?";
+        String sql = "SELECT * FROM `user` WHERE username = ? AND password = ?";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);

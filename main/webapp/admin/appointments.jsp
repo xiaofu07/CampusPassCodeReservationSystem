@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>Manage Appointments</h1>
-<a href="index.jsp">Back to Dashboard</a>
+<a href="${pageContext.request.contextPath}/admin/index.jsp">Back to Dashboard</a>
 <table border="1">
     <tr>
         <th>Appointment ID</th>
@@ -36,8 +36,18 @@
             <td>${appointment.reason}</td>
             <td>${appointment.status}</td>
             <td>
-                <a href="appointment?action=approve&appointmentId=${appointment.appointmentId}">Approve</a>
-                <a href="appointment?action=reject&appointmentId=${appointment.appointmentId}">Reject</a>
+                <form action="${pageContext.request.contextPath}/appointment" method="post">
+                    <input type="hidden" name="action" value="updateStatus">
+                    <input type="hidden" name="appointmentId" value="${appointment.appointmentId}">
+                    <input type="hidden" name="status" value="approved">
+                    <button type="submit">Approve</button>
+                </form>
+                <form action="${pageContext.request.contextPath}/appointment" method="post">
+                    <input type="hidden" name="action" value="updateStatus">
+                    <input type="hidden" name="appointmentId" value="${appointment.appointmentId}">
+                    <input type="hidden" name="status" value="rejected">
+                    <button type="submit">Reject</button>
+                </form>
             </td>
         </tr>
     </c:forEach>

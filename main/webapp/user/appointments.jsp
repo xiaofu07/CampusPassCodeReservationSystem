@@ -5,6 +5,7 @@
   Time: 16:34
   To change this template use File | Settings | File Templates.
 --%>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,7 @@
 </head>
 <body>
 <h1>Appointments</h1>
-<form action="appointment" method="post">
+<form action="${pageContext.request.contextPath}/appointment" method="post">
     <input type="hidden" name="action" value="add">
     <input type="hidden" name="userId" value="${sessionScope.user.userId}">
     <label for="campus">Campus:</label>

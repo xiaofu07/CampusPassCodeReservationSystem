@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +16,8 @@
 </head>
 <body>
 <h1>Welcome, ${sessionScope.user.name}</h1>
-<a href="appointments.jsp">View Appointments</a>
-<a href="logout">Logout</a>
+<a href="${pageContext.request.contextPath}/appointment?action=view&amp;userId=${sessionScope.user.userId}">View Appointments</a>
+<a href="${pageContext.request.contextPath}/passCode?action=view&amp;userId=${sessionScope.user.userId}">View Pass Codes</a>
+<a href="${pageContext.request.contextPath}/logout">Logout</a>
 </body>
 </html>

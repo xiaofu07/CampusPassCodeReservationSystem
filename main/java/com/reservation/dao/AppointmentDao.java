@@ -23,6 +23,19 @@ public class AppointmentDao extends BaseDao{
         }
     }
 
+    public boolean updateAppointmentStatus(int appointmentId, String status) {
+        String sql = "UPDATE appointment SET status = ? WHERE appointment_id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, status);
+            pstmt.setInt(2, appointmentId);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public List<Appointment> getAppointmentsByUserId(int userId) {
         String sql = "SELECT * FROM appointment WHERE user_id = ?";
         List<Appointment> appointments = new ArrayList<>();

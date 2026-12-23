@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,8 +16,8 @@
 </head>
 <body>
 <h1>Manage Departments</h1>
-<a href="index.jsp">Back to Dashboard</a>
-<form action="department" method="post">
+<a href="${pageContext.request.contextPath}/admin/index.jsp">Back to Dashboard</a>
+<form action="${pageContext.request.contextPath}/department" method="post">
     <input type="hidden" name="action" value="add">
     <label for="departmentName">Department Name:</label>
     <input type="text" id="departmentName" name="departmentName" required><br>
@@ -38,8 +38,18 @@
             <td>${department.departmentName}</td>
             <td>${department.departmentType}</td>
             <td>
-                <a href="department?action=edit&departmentId=${department.departmentId}">Edit</a>
-                <a href="department?action=delete&departmentId=${department.departmentId}">Delete</a>
+                <form action="${pageContext.request.contextPath}/department" method="post">
+                    <input type="hidden" name="action" value="edit">
+                    <input type="hidden" name="departmentId" value="${department.departmentId}">
+                    <label>Name <input type="text" name="departmentName" value="${department.departmentName}" required></label>
+                    <label>Type <input type="text" name="departmentType" value="${department.departmentType}" required></label>
+                    <button type="submit">Update</button>
+                </form>
+                <form action="${pageContext.request.contextPath}/department" method="post">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="departmentId" value="${department.departmentId}">
+                    <button type="submit">Delete</button>
+                </form>
             </td>
         </tr>
     </c:forEach>

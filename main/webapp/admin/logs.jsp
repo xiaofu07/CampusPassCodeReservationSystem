@@ -6,7 +6,7 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>System Logs</h1>
-<a href="index.jsp">Back to Dashboard</a>
+<a href="${pageContext.request.contextPath}/admin/index.jsp">Back to Dashboard</a>
 <table border="1">
     <tr>
         <th>Log ID</th>

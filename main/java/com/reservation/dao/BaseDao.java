@@ -7,15 +7,17 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 
 public class BaseDao {
-    DataSource dataSource;
+    protected final DataSource dataSource;
 
     public BaseDao() {
+        DataSource resolvedDataSource;
         try {
             Context context = new InitialContext();
-            dataSource = (DataSource) context.lookup("java:comp/env/jdbc/myDB");
+            resolvedDataSource = (DataSource) context.lookup("java:comp/env/jdbc/myDB");
         } catch (NamingException ne) {
-            System.out.println("Exception: " + ne);
+            throw new IllegalStateException("Unable to find JNDI data source java:comp/env/jdbc/myDB", ne);
         }
+        dataSource = resolvedDataSource;
     }
 
     public Connection getConnection() throws Exception {

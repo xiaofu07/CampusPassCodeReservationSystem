@@ -22,9 +22,9 @@ public class DepartmentServlet extends HttpServlet {
             department.setDepartmentType(departmentType);
 
             if (departmentDao.addDepartment(department)) {
-                response.sendRedirect("departments.jsp");
+                response.sendRedirect(request.getContextPath() + "/department");
             } else {
-                response.sendRedirect("departments.jsp?error=true");
+                response.sendRedirect(request.getContextPath() + "/admin/departments.jsp?error=true");
             }
         } else if ("edit".equals(action)) {
             int departmentId = Integer.parseInt(request.getParameter("departmentId"));
@@ -37,16 +37,16 @@ public class DepartmentServlet extends HttpServlet {
             department.setDepartmentType(departmentType);
 
             if (departmentDao.updateDepartment(department)) {
-                response.sendRedirect("departments.jsp");
+                response.sendRedirect(request.getContextPath() + "/department");
             } else {
-                response.sendRedirect("departments.jsp?error=true");
+                response.sendRedirect(request.getContextPath() + "/admin/departments.jsp?error=true");
             }
         } else if ("delete".equals(action)) {
             int departmentId = Integer.parseInt(request.getParameter("departmentId"));
             if (departmentDao.deleteDepartment(departmentId)) {
-                response.sendRedirect("departments.jsp");
+                response.sendRedirect(request.getContextPath() + "/department");
             } else {
-                response.sendRedirect("departments.jsp?error=true");
+                response.sendRedirect(request.getContextPath() + "/admin/departments.jsp?error=true");
             }
         }
     }

@@ -17,6 +17,11 @@ public class AppointmentServlet extends HttpServlet {
             List<Appointment> appointments = appointmentDao.getAllAppointments();
             request.setAttribute("appointments", appointments);
             request.getRequestDispatcher("/admin/appointments.jsp").forward(request, response);
+        } else if ("view".equals(action)) {
+            int userId = Integer.parseInt(request.getParameter("userId"));
+            List<Appointment> appointments = appointmentDao.getAppointmentsByUserId(userId);
+            request.setAttribute("appointments", appointments);
+            request.getRequestDispatcher("/user/appointments.jsp").forward(request, response);
         }
     }
 
@@ -38,15 +43,22 @@ public class AppointmentServlet extends HttpServlet {
             appointment.setStatus(status);
 
             if (appointmentDao.addAppointment(appointment)) {
-                response.sendRedirect("user/appointments.jsp");
+                response.sendRedirect(request.getContextPath() + "/appointment?action=view&userId=" + userId);
             } else {
-                response.sendRedirect("user/appointments.jsp?error=true");
+                response.sendRedirect(request.getContextPath() + "/user/appointments.jsp?error=true");
             }
-        } else if ("view".equals(action)) {
-            int userId = Integer.parseInt(request.getParameter("userId"));
-            List<Appointment> appointments = appointmentDao.getAppointmentsByUserId(userId);
-            request.setAttribute("appointments", appointments);
-            request.getRequestDispatcher("user/appointments.jsp").forward(request, response);
+        } else if ("updateStatus".equals(action)) {
+            int appointmentId = Integer.parseInt(request.getParameter("appointmentId"));
+            String status = request.getParameter("status");
+            if (!"approved".equals(status) && !"rejected".equals(status)) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unsupported appointment status");
+                return;
+            }
+            if (appointmentDao.updateAppointmentStatus(appointmentId, status)) {
+                response.sendRedirect(request.getContextPath() + "/appointment?action=viewAll");
+            } else {
+                response.sendRedirect(request.getContextPath() + "/appointment?action=viewAll&error=true");
+            }
         }
     }
 }

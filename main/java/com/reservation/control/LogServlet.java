@@ -17,7 +17,7 @@ public class LogServlet extends HttpServlet {
             int userId = Integer.parseInt(request.getParameter("userId"));
             List<Log> logs = logDao.getLogsByUserId(userId);
             request.setAttribute("logs", logs);
-            request.getRequestDispatcher("admin/logs.jsp").forward(request, response);
+            request.getRequestDispatcher("/admin/logs.jsp").forward(request, response);
         }
     }
 }

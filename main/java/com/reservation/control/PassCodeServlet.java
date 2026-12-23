@@ -17,7 +17,7 @@ public class PassCodeServlet extends HttpServlet {
             int userId = Integer.parseInt(request.getParameter("userId"));
             List<PassCode> passCodes = passCodeDao.getPassCodesByUserId(userId);
             request.setAttribute("passCodes", passCodes);
-            request.getRequestDispatcher("user/passCodes.jsp").forward(request, response);
+            request.getRequestDispatcher("/user/passCodes.jsp").forward(request, response);
         }
     }
 }
